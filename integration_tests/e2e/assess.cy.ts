@@ -18,6 +18,7 @@ context('General Assess functionality', () => {
       const path = assessPaths.show.additionalInformation({ referralId: 'an-ID' })
       cy.visit(path, { failOnStatusCode: false })
 
+      cy.get('.hmpps-header').should('contain.text', 'J. Smith')
       const authErrorPage = Page.verifyOnPage(AuthErrorPage)
       authErrorPage.shouldContainAuthErrorMessage()
     })

@@ -67,6 +67,7 @@ context('Authentication', () => {
 
     cy.task('stubVerifyToken', true)
     cy.task('stubAuthUser', 'bobby brown')
+    cy.task('stubComponents', { userName: 'B. Brown' })
 
     cy.signIn()
 

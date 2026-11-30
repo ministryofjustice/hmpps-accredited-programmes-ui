@@ -3,7 +3,7 @@ import type { SuperAgentRequest } from 'superagent'
 import { stubFor } from '../../wiremock'
 
 export default {
-  stubComponents: (): SuperAgentRequest =>
+  stubComponents: ({ userName = 'J. Smith' }: { userName?: string } = {}): SuperAgentRequest =>
     stubFor({
       request: {
         method: 'GET',
@@ -23,7 +23,7 @@ export default {
           },
           header: {
             css: [],
-            html: '<header class="hmpps-header"><div>Header</div></header>',
+            html: `<header class="hmpps-header"><div>Header</div><nav aria-label="Account navigation"><span data-qa="header-user-name">${userName}</span> <a data-qa="signOut" href="/sign-out">Sign out</a></nav></header>`,
             javascript: [],
           },
           meta: {
