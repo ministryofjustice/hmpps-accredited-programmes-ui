@@ -27,6 +27,9 @@ context('Find', () => {
     const path = findPaths.offerings.show({ courseOfferingId: courseOffering.id })
     cy.visit(path)
 
+    cy.get('.hmpps-header').should('contain.text', 'Header')
+    cy.get('.hmpps-footer').should('contain.text', 'Footer')
+
     const courseOfferingPage = Page.verifyOnPage(CourseOfferingPage, { course, courseOffering, organisation })
     courseOfferingPage.shouldNotContainMakeAReferralButtonLink()
   })

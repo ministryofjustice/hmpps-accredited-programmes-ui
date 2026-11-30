@@ -37,7 +37,11 @@ export const defaultConfig: Cypress.ConfigOptions = {
       cypressMochawesomeReportPlugin(on)
 
       on('task', {
-        reset: resetStubs,
+        async reset() {
+          await resetStubs()
+          await components.stubComponents()
+          return null
+        },
         ...auth,
         ...components,
         ...courses,

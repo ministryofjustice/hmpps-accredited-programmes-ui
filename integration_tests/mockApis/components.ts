@@ -11,7 +11,7 @@ export default {
           component: { equalTo: 'header' },
           library: { contains: '8.' },
         },
-        url: '/components',
+        urlPath: '/components',
       },
       response: {
         headers: { 'Content-Type': 'application/json;charset=UTF-8' },

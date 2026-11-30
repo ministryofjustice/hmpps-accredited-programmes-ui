@@ -29,7 +29,3 @@ Cypress.Commands.add('checkAccessibility', (rules?: AxeRules) => {
   cy.configureAxe({ rules: [{ enabled: false, id: 'region', selector: '.govuk-phase-banner' }] })
   cy.checkA11y(undefined, { rules }, logAccessibilityViolations)
 })
-
-beforeEach(() => {
-  cy.task('stubComponents')
-})
