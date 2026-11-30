@@ -7,23 +7,23 @@ export default {
     stubFor({
       request: {
         method: 'GET',
-        url: '/components',
         queryParameters: {
           component: { equalTo: 'header' },
           library: { contains: '8.' },
         },
+        url: '/components',
       },
       response: {
         headers: { 'Content-Type': 'application/json;charset=UTF-8' },
         jsonBody: {
-          header: {
-            html: '<header class="hmpps-header"><div>Header</div></header>',
+          footer: {
             css: [],
+            html: '<footer class="hmpps-footer"><div>Footer</div></footer>',
             javascript: [],
           },
-          footer: {
-            html: '<footer class="hmpps-footer"><div>Footer</div></footer>',
+          header: {
             css: [],
+            html: '<header class="hmpps-header"><div>Header</div></header>',
             javascript: [],
           },
           meta: {
