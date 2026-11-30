@@ -117,6 +117,11 @@ dependencies. If you want skip the update when running the full test suite, run:
   script/test --skip-update
 ```
 
+The `glob` and `minimatch` overrides in `package.json` temporarily upgrade some
+development tools across major versions to address security advisories. Review
+and remove each override when all affected dependencies support patched versions.
+Run `npm run security_audit` and the affected tools' tests after changing them.
+
 The Accredited Programmes API will run on port 9199 in the test environment.
 
 ### Running unit tests
