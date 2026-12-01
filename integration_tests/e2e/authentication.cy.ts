@@ -1,3 +1,4 @@
+import mockedUser from '../mockApis/mockedUser'
 import AuthSignInPage from '../pages/authSignIn'
 import IndexPage from '../pages/index'
 import Page from '../pages/page'
@@ -20,6 +21,13 @@ context('Authentication', () => {
     cy.visit('/sign-in')
 
     Page.verifyOnPage(AuthSignInPage)
+  })
+
+  it('Shows the fallback header on an unauthenticated auth error', () => {
+    cy.request({ failOnStatusCode: false, url: '/autherror' }).then(response => {
+      expect(response.status).to.equal(401)
+      expect(response.body).to.contain('fallback-dps-header')
+    })
   })
 
   it('User name visible in header', () => {
@@ -60,16 +68,21 @@ context('Authentication', () => {
 
     const indexPage = Page.verifyOnPage(IndexPage)
 
-    cy.task('stubVerifyToken', false)
+    cy.task<number>('getUserDetailsRequestCount', mockedUser.username).then(initialRequestCount => {
+      expect(initialRequestCount).to.be.greaterThan(0)
+      cy.task('stubVerifyToken', false)
 
-    // can't do a visit here as cypress requires only one domain
-    cy.request('/').its('body').should('contain', 'Sign in')
+      // can't do a visit here as cypress requires only one domain
+      cy.request('/').its('body').should('contain', 'Sign in')
 
-    cy.task('stubVerifyToken', true)
-    cy.task('stubAuthUser', 'bobby brown')
+      cy.task('stubVerifyToken', true)
+      cy.task('stubAuthUser', 'bobby brown')
+      cy.task('stubComponents', { userName: 'B. Brown' })
 
-    cy.signIn()
+      cy.signIn()
 
-    indexPage.headerUserName().contains('B. Brown')
+      indexPage.headerUserName().contains('B. Brown')
+      cy.task<number>('getUserDetailsRequestCount', mockedUser.username).should('be.greaterThan', initialRequestCount)
+    })
   })
 })

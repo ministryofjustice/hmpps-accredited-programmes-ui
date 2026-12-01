@@ -25,6 +25,7 @@ on:
         required: true
         type: string
 permissions:
+  checks: write
   contents: read
 jobs:
   integration_tests:
@@ -83,7 +84,6 @@ jobs:
         if: ${{ !cancelled() && github.event.repository.visibility == 'public' }}
         uses: dorny/test-reporter@df6247429542221bc30d46a036ee47af1102c451
         with:
-          artifact: ${{ inputs.test_results_artifact_name }}
           name: Test Report
           path: 'test_results/**/*.xml'
           reporter: java-junit

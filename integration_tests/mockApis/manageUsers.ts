@@ -1,9 +1,15 @@
 import type { SuperAgentRequest } from 'superagent'
 
-import { stubFor } from '../../wiremock'
+import { getMatchingRequests, stubFor } from '../../wiremock'
 import type { User, UserEmail } from '@manage-users-api'
 
 export default {
+  getUserDetailsRequestCount: (username: User['username']): Promise<number> =>
+    getMatchingRequests({
+      method: 'GET',
+      urlPath: `/users/${username}`,
+    }).then(response => response.body.requests.length),
+
   stubCurrentUser: (username: User['username']): SuperAgentRequest =>
     stubFor({
       request: {

@@ -41,6 +41,9 @@ jobs:
     name: node integration tests
     uses: ./.github/workflows/node_integration_tests.yml
     needs: [node_build]
+    permissions:
+      checks: write
+      contents: read
     secrets: inherit
     with:
       test_results_artifact_name: 'node_integration_tests_artifacts'
@@ -51,6 +54,9 @@ jobs:
     name: node integration tests refer disabled
     uses: ./.github/workflows/node_integration_tests.yml
     needs: [node_build]
+    permissions:
+      checks: write
+      contents: read
     secrets: inherit
     with:
       test_results_artifact_name: 'node_integration_tests_refer_disabled_artifacts'

@@ -17,6 +17,11 @@ export default function setUpAuth(): Router {
   router.use(passport.session())
   router.use(flash())
 
+  router.use((req, res, next) => {
+    res.locals.user = req.user
+    next()
+  })
+
   router.get(
     '/autherror',
     getFrontendComponents({
@@ -54,11 +59,6 @@ export default function setUpAuth(): Router {
 
   router.use('/account-details', (req, res) => {
     res.redirect(`${authUrl}/account-details`)
-  })
-
-  router.use((req, res, next) => {
-    res.locals.user = req.user
-    next()
   })
 
   return router

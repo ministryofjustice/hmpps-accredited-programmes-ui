@@ -3,6 +3,7 @@ import cypressMochawesomeReportPlugin from 'cypress-mochawesome-reporter/plugin'
 import fs from 'fs'
 
 import auth from './integration_tests/mockApis/auth'
+import components from './integration_tests/mockApis/components'
 import courses from './integration_tests/mockApis/courses'
 import courseParticipations from './integration_tests/mockApis/courseParticipations'
 import manageUsers from './integration_tests/mockApis/manageUsers'
@@ -36,8 +37,13 @@ export const defaultConfig: Cypress.ConfigOptions = {
       cypressMochawesomeReportPlugin(on)
 
       on('task', {
-        reset: resetStubs,
+        async reset() {
+          await resetStubs()
+          await components.stubComponents()
+          return null
+        },
         ...auth,
+        ...components,
         ...courses,
         ...courseParticipations,
         ...manageUsers,
