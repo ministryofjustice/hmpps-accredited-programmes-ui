@@ -165,13 +165,20 @@
     "minimatch@^5": {
       "brace-expansion": "^2.1.7"
     },
-    "minimatch@^9": "^11.0.1",
-    "minimatch@^10": "^11.0.1",
-    "glob@^10 || ^13": "^14.0.6",
+    "minimatch@^9": "^11.0.10",
+    "minimatch@^10": "^11.0.10",
+    "glob@^6 || ^10 || ^13": "^14.0.6",
+    "node-gyp@^12": "^13.2.0",
     "moment": "^2.31.0",
     "qs": "^6.17.1",
     "uuid": "^14.0.0",
     "joi": "^18.3.1",
-    "fast-uri": "^4.2.3"
+    "fast-uri": "^4.2.3",
+    "cypress-axe": {
+      "cypress": "$cypress"
+    },
+    "stylelint-selector-bem-pattern": {
+      "stylelint": "$stylelint"
+    }
   }
 }
