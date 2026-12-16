@@ -78,7 +78,7 @@
     "express": "^5.0.0",
     "express-session": "^1.17.3",
     "govuk-frontend": "^6.0.0",
-    "helmet": "^8.0.0",
+    "helmet": "^9.0.0",
     "http-errors": "^2.0.0",
     "jwt-decode": "^4.0.0",
     "nocache": "^4.0.0",
