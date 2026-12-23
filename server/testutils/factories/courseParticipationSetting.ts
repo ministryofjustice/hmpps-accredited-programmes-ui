@@ -12,9 +12,7 @@ class CourseParticipationSettingFactory extends Factory<CourseParticipationSetti
   }
 }
 
-export default CourseParticipationSettingFactory.define(
-  (): CourseParticipationSetting => ({
-    location: FactoryHelpers.optionalArrayElement(faker.location.city()),
-    type: faker.helpers.arrayElement(['custody', 'community']),
-  }),
-)
+export default CourseParticipationSettingFactory.define((): CourseParticipationSetting => ({
+  location: FactoryHelpers.optionalArrayElement(faker.location.city()),
+  type: faker.helpers.arrayElement(['custody', 'community']),
+}))

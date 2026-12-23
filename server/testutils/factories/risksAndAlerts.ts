@@ -63,35 +63,33 @@ class RiskAndAlertsFactory extends Factory<RisksAndAlerts> {
   }
 }
 
-export default RiskAndAlertsFactory.define(
-  (): RisksAndAlerts => ({
-    alerts: FactoryHelpers.optionalArrayElement([
-      Array(faker.helpers.rangeToNumber({ max: 10, min: 0 }))
-        .fill(undefined)
-        .map(_element => alert()),
-    ]),
-    imminentRiskOfViolenceTowardsOthers: FactoryHelpers.optionalArrayElement(riskLevel()),
-    imminentRiskOfViolenceTowardsPartner: FactoryHelpers.optionalArrayElement(riskLevel()),
-    isLegacy: faker.datatype.boolean(),
-    ogrsRisk: FactoryHelpers.optionalArrayElement(riskLevel()),
-    ogrsYear1: FactoryHelpers.optionalArrayElement(percentage()),
-    ogrsYear2: FactoryHelpers.optionalArrayElement(percentage()),
-    ospcScore: FactoryHelpers.optionalArrayElement(riskLevel()),
-    ospiScore: FactoryHelpers.optionalArrayElement(riskLevel()),
-    overallRoshLevel: FactoryHelpers.optionalArrayElement(riskLevel()),
-    ovpRisk: FactoryHelpers.optionalArrayElement(riskLevel()),
-    ovpYear1: FactoryHelpers.optionalArrayElement(percentage()),
-    ovpYear2: FactoryHelpers.optionalArrayElement(percentage()),
-    riskChildrenCommunity: FactoryHelpers.optionalArrayElement(riskLevel()),
-    riskChildrenCustody: FactoryHelpers.optionalArrayElement(riskLevel()),
-    riskKnownAdultCommunity: FactoryHelpers.optionalArrayElement(riskLevel()),
-    riskKnownAdultCustody: FactoryHelpers.optionalArrayElement(riskLevel()),
-    riskPrisonersCustody: FactoryHelpers.optionalArrayElement(riskLevel()),
-    riskPublicCommunity: FactoryHelpers.optionalArrayElement(riskLevel()),
-    riskPublicCustody: FactoryHelpers.optionalArrayElement(riskLevel()),
-    riskStaffCommunity: FactoryHelpers.optionalArrayElement(riskLevel()),
-    riskStaffCustody: FactoryHelpers.optionalArrayElement(riskLevel()),
-    rsrRisk: FactoryHelpers.optionalArrayElement(riskLevel()),
-    rsrScore: FactoryHelpers.optionalArrayElement(faker.number.float({ max: 100, min: 0, multipleOf: 0.01 })),
-  }),
-)
+export default RiskAndAlertsFactory.define((): RisksAndAlerts => ({
+  alerts: FactoryHelpers.optionalArrayElement([
+    Array(faker.helpers.rangeToNumber({ max: 10, min: 0 }))
+      .fill(undefined)
+      .map(_element => alert()),
+  ]),
+  imminentRiskOfViolenceTowardsOthers: FactoryHelpers.optionalArrayElement(riskLevel()),
+  imminentRiskOfViolenceTowardsPartner: FactoryHelpers.optionalArrayElement(riskLevel()),
+  isLegacy: faker.datatype.boolean(),
+  ogrsRisk: FactoryHelpers.optionalArrayElement(riskLevel()),
+  ogrsYear1: FactoryHelpers.optionalArrayElement(percentage()),
+  ogrsYear2: FactoryHelpers.optionalArrayElement(percentage()),
+  ospcScore: FactoryHelpers.optionalArrayElement(riskLevel()),
+  ospiScore: FactoryHelpers.optionalArrayElement(riskLevel()),
+  overallRoshLevel: FactoryHelpers.optionalArrayElement(riskLevel()),
+  ovpRisk: FactoryHelpers.optionalArrayElement(riskLevel()),
+  ovpYear1: FactoryHelpers.optionalArrayElement(percentage()),
+  ovpYear2: FactoryHelpers.optionalArrayElement(percentage()),
+  riskChildrenCommunity: FactoryHelpers.optionalArrayElement(riskLevel()),
+  riskChildrenCustody: FactoryHelpers.optionalArrayElement(riskLevel()),
+  riskKnownAdultCommunity: FactoryHelpers.optionalArrayElement(riskLevel()),
+  riskKnownAdultCustody: FactoryHelpers.optionalArrayElement(riskLevel()),
+  riskPrisonersCustody: FactoryHelpers.optionalArrayElement(riskLevel()),
+  riskPublicCommunity: FactoryHelpers.optionalArrayElement(riskLevel()),
+  riskPublicCustody: FactoryHelpers.optionalArrayElement(riskLevel()),
+  riskStaffCommunity: FactoryHelpers.optionalArrayElement(riskLevel()),
+  riskStaffCustody: FactoryHelpers.optionalArrayElement(riskLevel()),
+  rsrRisk: FactoryHelpers.optionalArrayElement(riskLevel()),
+  rsrScore: FactoryHelpers.optionalArrayElement(faker.number.float({ max: 100, min: 0, multipleOf: 0.01 })),
+}))

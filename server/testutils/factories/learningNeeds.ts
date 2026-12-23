@@ -21,17 +21,15 @@ class LearningNeedsFactory extends Factory<LearningNeeds> {
   }
 }
 
-export default LearningNeedsFactory.define(
-  (): LearningNeeds => ({
-    basicSkillsScore: FactoryHelpers.optionalArrayElement(faker.number.int().toString()),
-    basicSkillsScoreDescription: FactoryHelpers.optionalArrayElement(faker.lorem.sentence()),
-    learningDifficulties: FactoryHelpers.optionalArrayElement(faker.lorem.sentence()),
-    noFixedAbodeOrTransient: FactoryHelpers.optionalArrayElement(faker.datatype.boolean()),
-    problemAreas: FactoryHelpers.optionalArrayElement<LearningNeeds['problemAreas']>([
-      faker.helpers.arrayElements(problemAreaOptions, { max: 3, min: 0 }),
-    ]),
-    problemsReadWriteNum: FactoryHelpers.optionalArrayElement(faker.lorem.sentence()),
-    qualifications: FactoryHelpers.optionalArrayElement(faker.lorem.sentence()),
-    workRelatedSkills: FactoryHelpers.optionalArrayElement(faker.lorem.sentence()),
-  }),
-)
+export default LearningNeedsFactory.define((): LearningNeeds => ({
+  basicSkillsScore: FactoryHelpers.optionalArrayElement(faker.number.int().toString()),
+  basicSkillsScoreDescription: FactoryHelpers.optionalArrayElement(faker.lorem.sentence()),
+  learningDifficulties: FactoryHelpers.optionalArrayElement(faker.lorem.sentence()),
+  noFixedAbodeOrTransient: FactoryHelpers.optionalArrayElement(faker.datatype.boolean()),
+  problemAreas: FactoryHelpers.optionalArrayElement<LearningNeeds['problemAreas']>([
+    faker.helpers.arrayElements(problemAreaOptions, { max: 3, min: 0 }),
+  ]),
+  problemsReadWriteNum: FactoryHelpers.optionalArrayElement(faker.lorem.sentence()),
+  qualifications: FactoryHelpers.optionalArrayElement(faker.lorem.sentence()),
+  workRelatedSkills: FactoryHelpers.optionalArrayElement(faker.lorem.sentence()),
+}))
