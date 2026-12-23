@@ -112,7 +112,7 @@
     "@types/passport-oauth2": "^1.4.12",
     "@types/superagent": "^8.0.0",
     "@types/supertest": "^7.0.0",
-    "audit-ci": "^7.0.0",
+    "audit-ci": "^8.0.0",
     "axe-core": "^4.7.2",
     "concurrently": "^10.0.0",
     "cypress": "^16.0.0",
