@@ -100,7 +100,7 @@
     "@types/bunyan-format": "^0.2.5",
     "@types/compression": "^1.7.2",
     "@types/connect-flash": "0.0.40",
-    "@types/express-serve-static-core": "5.1.4",
+    "@types/express-serve-static-core": "5.1.0",
     "@types/express-session": "^1.17.7",
     "@types/http-errors": "^2.0.1",
     "@types/jest": "^30.0.0",
