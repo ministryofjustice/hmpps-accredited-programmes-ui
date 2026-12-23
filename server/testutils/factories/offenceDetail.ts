@@ -26,22 +26,20 @@ class OffenceDetailFactory extends Factory<OffenceDetail> {
   }
 }
 
-export default OffenceDetailFactory.define(
-  (): OffenceDetail => ({
-    acceptsResponsibility: FactoryHelpers.optionalArrayElement(faker.datatype.boolean()),
-    acceptsResponsibilityDetail: FactoryHelpers.optionalArrayElement(faker.lorem.sentence()),
-    contactTargeting: FactoryHelpers.optionalArrayElement(faker.datatype.boolean()),
-    domesticViolence: FactoryHelpers.optionalArrayElement(faker.datatype.boolean()),
-    motivationAndTriggers: FactoryHelpers.optionalArrayElement(faker.lorem.sentence()),
-    numberOfOthersInvolved: FactoryHelpers.optionalArrayElement(faker.number.int()),
-    offenceDetails: FactoryHelpers.optionalArrayElement(faker.lorem.sentence()),
-    othersInvolvedDetail: FactoryHelpers.optionalArrayElement(faker.lorem.sentence()),
-    patternOffending: FactoryHelpers.optionalArrayElement(faker.lorem.sentence()),
-    peerGroupInfluences: FactoryHelpers.optionalArrayElement(faker.lorem.sentence()),
-    raciallyMotivated: FactoryHelpers.optionalArrayElement(faker.datatype.boolean()),
-    recognisesImpact: FactoryHelpers.optionalArrayElement(faker.datatype.boolean()),
-    repeatVictimisation: FactoryHelpers.optionalArrayElement(faker.datatype.boolean()),
-    revenge: FactoryHelpers.optionalArrayElement(faker.datatype.boolean()),
-    stalking: FactoryHelpers.optionalArrayElement(faker.datatype.boolean()),
-  }),
-)
+export default OffenceDetailFactory.define((): OffenceDetail => ({
+  acceptsResponsibility: FactoryHelpers.optionalArrayElement(faker.datatype.boolean()),
+  acceptsResponsibilityDetail: FactoryHelpers.optionalArrayElement(faker.lorem.sentence()),
+  contactTargeting: FactoryHelpers.optionalArrayElement(faker.datatype.boolean()),
+  domesticViolence: FactoryHelpers.optionalArrayElement(faker.datatype.boolean()),
+  motivationAndTriggers: FactoryHelpers.optionalArrayElement(faker.lorem.sentence()),
+  numberOfOthersInvolved: FactoryHelpers.optionalArrayElement(faker.number.int()),
+  offenceDetails: FactoryHelpers.optionalArrayElement(faker.lorem.sentence()),
+  othersInvolvedDetail: FactoryHelpers.optionalArrayElement(faker.lorem.sentence()),
+  patternOffending: FactoryHelpers.optionalArrayElement(faker.lorem.sentence()),
+  peerGroupInfluences: FactoryHelpers.optionalArrayElement(faker.lorem.sentence()),
+  raciallyMotivated: FactoryHelpers.optionalArrayElement(faker.datatype.boolean()),
+  recognisesImpact: FactoryHelpers.optionalArrayElement(faker.datatype.boolean()),
+  repeatVictimisation: FactoryHelpers.optionalArrayElement(faker.datatype.boolean()),
+  revenge: FactoryHelpers.optionalArrayElement(faker.datatype.boolean()),
+  stalking: FactoryHelpers.optionalArrayElement(faker.datatype.boolean()),
+}))

@@ -52,16 +52,7 @@ type HasHtmlString = {
 }
 
 type TagColour =
-  | 'blue'
-  | 'green'
-  | 'grey'
-  | 'light-blue'
-  | 'orange'
-  | 'pink'
-  | 'purple'
-  | 'red'
-  | 'turquoise'
-  | 'yellow'
+  'blue' | 'green' | 'grey' | 'light-blue' | 'orange' | 'pink' | 'purple' | 'red' | 'turquoise' | 'yellow'
 
 type CaseListColumnHeader =
   | 'Date referred'
@@ -144,9 +135,7 @@ type ReferralTaskListStatusTagCannotStartYet = GovukFrontendTagWithText & {
 }
 
 type ReferralTaskListStatusTag =
-  | ReferralTaskListStatusTagCannotStartYet
-  | ReferralTaskListStatusTagCompleted
-  | ReferralTaskListStatusTagNotStarted
+  ReferralTaskListStatusTagCannotStartYet | ReferralTaskListStatusTagCompleted | ReferralTaskListStatusTagNotStarted
 
 type ReferralTaskListItemTestIds = {
   listItem: string
