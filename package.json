@@ -7,7 +7,7 @@
   "scripts": {
     "build": "npm run compile-sass && tsc && npm run copy-views",
     "clean": "rm -rf dist build node_modules stylesheets",
-    "compile-sass": "sass --quiet-deps --no-source-map --load-path=node_modules --load-path=node_modules/govuk-frontend/dist --load-path=node_modules/@ministryofjustice/frontend --load-path=. assets/scss/application.scss:./assets/stylesheets/application.css --style compressed",
+    "compile-sass": "sass --quiet-deps --no-source-map --pkg-importer=node --load-path=node_modules --load-path=node_modules/govuk-frontend/dist --load-path=node_modules/@ministryofjustice/frontend --load-path=. assets/scss/application.scss:./assets/stylesheets/application.css --style compressed",
     "copy-views": "cp -R server/views dist/server/",
     "generate-api-seeds": "ts-node script/utils/generateApiSeeds/runner.ts",
     "generate-govuk-frontend-types": "ts-node script/utils/generateGovukFrontendTypes/runner.ts && prettier --write server/@types/govukFrontend/index.d.ts",
@@ -62,7 +62,7 @@
     "npm": "^12.0.0"
   },
   "dependencies": {
-    "@ministryofjustice/frontend": "^12.0.0",
+    "@ministryofjustice/frontend": "^13.0.0",
     "@ministryofjustice/hmpps-auth-clients": "^3.0.0",
     "@ministryofjustice/hmpps-azure-telemetry": "1.3.0",
     "@ministryofjustice/hmpps-connect-dps-components": "^8.0.0",
@@ -140,7 +140,7 @@
     "nodemon": "^3.0.0",
     "prettier": "3.5.3",
     "prettier-plugin-jinja-template": "^2.0.0",
-    "sass": "^1.61.0",
+    "sass": "^1.79.0",
     "start-server-and-test": "^3.0.0",
     "stylelint": "^18.0.0",
     "stylelint-config-clean-order": "^10.0.0",
