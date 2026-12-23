@@ -9,7 +9,7 @@ export default {
         method: 'GET',
         queryParameters: {
           component: { equalTo: 'header' },
-          library: { contains: '8.' },
+          library: { contains: '9.' },
         },
         urlPath: '/components',
       },
