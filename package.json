@@ -175,6 +175,7 @@
     "fast-uri": "^4.2.3",
     "semver@^6": "^6.3.2",
     "semver@^7": "^7.8.6",
+    "postcss-selector-parser": "^7.1.8",
     "cypress-axe": {
       "cypress": "$cypress"
     },
