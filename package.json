@@ -140,7 +140,7 @@
     "nodemon": "^3.0.0",
     "prettier": "3.10.3",
     "prettier-plugin-jinja-template": "^2.0.0",
-    "sass": "^1.79.0",
+    "sass": "^2.0.0",
     "start-server-and-test": "^3.0.0",
     "stylelint": "^18.0.0",
     "stylelint-config-clean-order": "^10.0.0",
